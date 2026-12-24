@@ -1,0 +1,29 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <EditText android:id="@+id/urlInput" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:paddingHorizontal="12dp" android:hint="@string/url_hint" android:inputType="textUri"
+            android:imeOptions="actionGo" android:autofillHints="url"/>
+        <ImageButton android:id="@+id/goButton" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:stateListAnimator="@animator/press"
+            android:src="@drawable/ic_search" android:contentDescription="@string/go" app:tint="?attr/colorOnSurface"/>
+    </LinearLayout>
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="invisible"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <WebView android:id="@+id/webView" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"/>
+        <TextView android:id="@+id/homeText" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:gravity="center" android:padding="24dp" android:text="@string/home_text"/>
+    </FrameLayout>
+    <LinearLayout android:id="@+id/bottomBar" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageButton android:id="@+id/backButton" style="@style/NavButton" android:src="@drawable/ic_back" android:contentDescription="@string/back"/><ImageButton android:id="@+id/forwardButton" style="@style/NavButton" android:src="@drawable/ic_forward" android:contentDescription="@string/forward"/><ImageButton android:id="@+id/refreshButton" style="@style/NavButton" android:src="@drawable/ic_refresh" android:contentDescription="@string/refresh"/><ImageButton android:id="@+id/homeButton" style="@style/NavButton" android:src="@drawable/ic_home" android:contentDescription="@string/home"/>
+        <ImageButton android:id="@+id/bookmarkButton" style="@style/NavButton" android:src="@drawable/ic_bookmark" android:contentDescription="@string/bookmark"/><ImageButton android:id="@+id/historyButton" style="@style/NavButton" android:src="@drawable/ic_history" android:contentDescription="@string/history"/><ImageButton android:id="@+id/darkButton" style="@style/NavButton" android:src="@drawable/ic_dark" android:contentDescription="@string/dark"/><ImageButton android:id="@+id/settingsButton" style="@style/NavButton" android:src="@drawable/ic_settings" android:contentDescription="@string/settings"/>
+    </LinearLayout>
+  </LinearLayout>
+  <ScrollView android:id="@+id/panel" android:layout_width="300dp" android:layout_height="match_parent"
+      android:layout_gravity="end" android:background="?attr/colorSurface" android:elevation="8dp"
+      android:clickable="true" android:visibility="gone">
+      <LinearLayout android:id="@+id/panelList" android:layout_width="match_parent" android:layout_height="wrap_content"
+          android:orientation="vertical" android:padding="12dp"/>
+  </ScrollView>
+</FrameLayout>
