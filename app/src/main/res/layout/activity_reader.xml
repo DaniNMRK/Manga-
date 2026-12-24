@@ -1,0 +1,16 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:id="@+id/topBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/colorSurface">
+        <EditText android:id="@+id/urlInput" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1"
+            android:paddingHorizontal="16dp" android:hint="@string/url_hint" android:inputType="textUri" android:imeOptions="actionGo"/>
+        <ImageButton android:id="@+id/goButton" android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:src="@drawable/ic_search"
+            android:contentDescription="@string/go" app:tint="?attr/colorPrimary"/>
+    </LinearLayout>
+    <com.google.android.material.progressindicator.LinearProgressIndicator android:id="@+id/progress"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="invisible"/>
+    <WebView android:id="@+id/webView" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
+    <LinearLayout android:id="@+id/bottomBar" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/colorSurface">
+        <ImageButton android:id="@+id/backButton" style="@style/NavButton" android:src="@drawable/ic_back" android:contentDescription="@string/back"/><ImageButton android:id="@+id/forwardButton" style="@style/NavButton" android:src="@drawable/ic_forward" android:contentDescription="@string/forward"/><ImageButton android:id="@+id/refreshButton" style="@style/NavButton" android:src="@drawable/ic_refresh" android:contentDescription="@string/refresh"/>
+        <ImageButton android:id="@+id/bookmarkButton" style="@style/NavButton" android:src="@drawable/ic_bookmark" android:contentDescription="@string/bookmark"/><ImageButton android:id="@+id/scrollButton" style="@style/NavButton" android:src="@drawable/ic_play" android:contentDescription="@string/autoscroll"/><ImageButton android:id="@+id/fullButton" style="@style/NavButton" android:src="@drawable/ic_fullscreen" android:contentDescription="@string/fullscreen"/>
+    </LinearLayout>
+</LinearLayout>
